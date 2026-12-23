@@ -536,16 +536,19 @@ button.vcell{text-align:center}
       <button class="vcell" type="button" data-open-listings="라일락마을"><small>라일락마을</small><b>81</b><span>매매 71·전 10</span></button>
       <button class="vcell" type="button" data-open-listings="다정한마을"><small>다정한마을</small><b>97</b><span>매매 90·전 5·월 2</span></button>
     </div>
-    <a class="lk" href="sms:01024288124?body=%5B%EB%A7%A4%EB%8F%84%C2%B7%EC%9E%84%EB%8C%80%20%EC%A0%91%EC%88%98%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A7%91%20%EB%82%B4%EB%86%93%EC%9C%BC%EB%A0%A4%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A0%A4%EC%9A%94.%0A-%20%EB%8B%A8%EC%A7%80%C2%B7%EB%8F%99%2F%EC%B8%B5%3A%20%0A-%20%EA%B1%B0%EB%9E%98%28%EB%A7%A4%EB%A7%A4%2F%EC%A0%84%EC%84%B8%2F%EC%9B%94%EC%84%B8%29%3A%20%0A-%20%ED%9D%AC%EB%A7%9D%EA%B0%80%3A%20">
+    <div class="lk">
       <span class="ic">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
       </span>
       <span class="txt">
         <b>집 내놓기 · 매도 상담</b>
-        <small>매매·전세·월세 내놓으실 집, 문자로 편하게 접수</small>
+        <small>매매·전세·월세 편하게 접수하세요</small>
       </span>
-      <span class="go">›</span>
-    </a>
+      <div class="li-btns">
+        <a class="li-ask" id="sellKakao" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡</a>
+        <a class="li-sms" href="sms:01024288124?body=%5B%EB%A7%A4%EB%8F%84%C2%B7%EC%9E%84%EB%8C%80%20%EC%A0%91%EC%88%98%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A7%91%20%EB%82%B4%EB%86%93%EC%9C%BC%EB%A0%A4%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A0%A4%EC%9A%94.%0A-%20%EB%8B%A8%EC%A7%80%C2%B7%EB%8F%99%2F%EC%B8%B5%3A%20%0A-%20%EA%B1%B0%EB%9E%98%28%EB%A7%A4%EB%A7%A4%2F%EC%A0%84%EC%84%B8%2F%EC%9B%94%EC%84%B8%29%3A%20%0A-%20%ED%9D%AC%EB%A7%9D%EA%B0%80%3A%20">문자</a>
+      </div>
+    </div>
     <a class="lk" href="https://blog.naver.com/real_heejung" target="_blank" rel="noopener">
       <span class="ic">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M8 9h5M8 13h5"/></svg>
@@ -855,6 +858,16 @@ document.querySelectorAll('#txMode .sh-tab').forEach(b=>b.addEventListener('clic
 document.querySelectorAll('#txTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{txT=b.dataset.t;syncTxTabs();renderTx()}));
 txPy.addEventListener('change',renderTx);
 txQ.addEventListener('input',renderTx);
+const sellKakao=$('sellKakao');
+if(sellKakao){
+  sellKakao.addEventListener('click',()=>{
+    const msg='[매도·임대 접수] 안녕하세요, 집 내놓으려고 연락드려요.\n- 단지·동/층: \n- 거래(매매/전세/월세): \n- 희망가: ';
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).catch(()=>{});
+    }
+    toast('접수 양식 복사됨! 카톡에 붙여 넣으세요');
+  });
+}
 </script>
 </body>
 </html>
