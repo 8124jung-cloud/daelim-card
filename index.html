@@ -357,7 +357,10 @@ button.vcell{text-align:center}
 .li-badge.t-전세{background:rgba(59,110,140,.12);color:#2B5C78}
 .li-badge.t-월세{background:rgba(186,122,99,.16);color:#8C4D38}
 .li-badge.t-신고가{background:rgba(216,27,71,.12);color:var(--up)}
-.tx-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.li-badge.t-해제{background:rgba(100,100,100,.14);color:#666}
+.li-card.is-cancel{opacity:.76}
+.li-card.is-cancel .li-pr{text-decoration:line-through;color:var(--mute)}
+.tx-mode{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .sh-sel{
   padding:5px 8px;border-radius:10px;border:1px solid var(--line);
   background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;outline:none;
@@ -595,8 +598,10 @@ button.vcell{text-align:center}
     </div>
     <div class="sh-filters">
       <div class="tx-mode" id="txMode">
-        <button class="sh-tab on" type="button" data-m="all">실거래가 전체</button>
-        <button class="sh-tab" type="button" data-m="high">▲ 신고가만</button>
+        <button class="sh-tab on" type="button" data-m="core">14개 단지</button>
+        <button class="sh-tab" type="button" data-m="all">상동 전체</button>
+        <button class="sh-tab" type="button" data-m="high">▲ 신고가</button>
+        <button class="sh-tab" type="button" data-m="cancel">해제</button>
       </div>
       <div class="sh-row" id="txTrades">
         <button class="sh-chip on" type="button" data-t="전체">전체</button>
@@ -769,14 +774,17 @@ lsList.addEventListener('click',e=>{
 
 // 실거래가 · 신고가 모달
 const txModal=$('txModal'),txList=$('txList'),txSub=$('txSub'),txCount=$('txCount'),txQ=$('txQ'),txPy=$('txPy');
-let txData=null,txM='all',txT='전체';
+let txData=null,txM='core',txT='전체';
 
 const renderTx=()=>{
   if(!txData)return;
   const q=txQ.value.trim().toLowerCase();
   const py=txPy.value;
   const rows=txData.items.filter(it=>{
+    const isCancel=it.n==='해제';
+    if(txM==='core'&&(it.s!==1||isCancel))return false;
     if(txM==='high'&&!String(it.n||'').includes('신고가'))return false;
+    if(txM==='cancel'&&!isCancel)return false;
     if(txT!=='전체'&&it.t!==txT)return false;
     if(py!=='전체'&&it.pg!==py)return false;
     if(q&&!(it.c+' '+it.v+' '+it.a).toLowerCase().includes(q))return false;
@@ -787,11 +795,13 @@ const renderTx=()=>{
     txList.innerHTML='<div class="sh-empty">조건에 맞는 실거래 기록이 없어요.<br>다른 필터를 눌러 보세요!</div>';
     return;
   }
-  txList.innerHTML=rows.map(it=>{
+  const shown=rows.slice(0,250);
+  txList.innerHTML=shown.map(it=>{
     const isHigh=String(it.n||'').includes('신고가');
-    const hiBadge=isHigh?'<span class="li-badge t-신고가">▲ 신고가</span>':'';
+    const isCancel=it.n==='해제';
+    const hiBadge=isHigh?'<span class="li-badge t-신고가">▲ 신고가</span>':(isCancel?'<span class="li-badge t-해제">계약 해제</span>':'');
     const meta=[it.a,it.f,it.v].filter(Boolean).join(' · ');
-    return `<div class="li-card">
+    return `<div class="li-card${isCancel?' is-cancel':''}">
       <div class="li-main">
         <div class="li-top"><span class="li-badge t-${esc(it.t)}">${esc(it.t)}</span>${hiBadge}<span class="li-nm">${esc(it.c)}</span></div>
         <div class="li-pr">${esc(it.p)}</div>
@@ -799,7 +809,7 @@ const renderTx=()=>{
       </div>
       <div class="tx-date">${esc(it.d)}</div>
     </div>`;
-  }).join('');
+  }).join('')+(rows.length>250?`<div class="sh-empty" style="padding:14px">최신 250건을 표시했어요. 단지명을 검색하시면 전체 ${rows.length}건에서 바로 찾아드려요!</div>`:'');
 };
 
 const syncTxTabs=()=>{
@@ -807,15 +817,15 @@ const syncTxTabs=()=>{
   document.querySelectorAll('#txTrades .sh-chip').forEach(b=>b.classList.toggle('on',b.dataset.t===txT));
 };
 
-const openTx=async(mode='all')=>{
-  txM=mode;txT='전체';txPy.value='전체';txQ.value='';syncTxTabs();
+const openTx=async(mode='core')=>{
+  txM=mode==='all'?'core':mode;txT='전체';txPy.value='전체';txQ.value='';syncTxTabs();
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
       const r=await fetch('real_tx.json?v=2026-12-24');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
-      txSub.textContent=`국토교통부 공개 자료(${txData.as_of}) · 총 ${txData.total}건 · 신고가 ${txData.high_count}건`;
+      txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
     }catch(e){
       txSub.textContent='불러오지 못했어요';
       txList.innerHTML='<div class="sh-empty">실거래가를 불러오지 못했어요.<br>잠시 후 다시 눌러 주세요.</div>';
