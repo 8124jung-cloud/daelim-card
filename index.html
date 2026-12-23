@@ -286,6 +286,94 @@ footer{
   font-size:12px;color:var(--mute);text-align:center;
   margin-top:20px;line-height:1.65;word-break:keep-all;
 }
+button.lk,button.vcell{font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer;transition:transform .12s,border-color .15s,background .15s}
+button.lk:active,button.vcell:active{transform:scale(.985)}
+button.lk:hover,button.vcell:hover{border-color:var(--gold)}
+button.vcell{text-align:center}
+
+/* 매물 보기 시트 */
+.sheet-bg{
+  position:fixed;inset:0;background:rgba(25,21,18,.52);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:20;
+}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{
+  width:100%;max-width:460px;height:86vh;max-height:760px;
+  background:var(--bg);border-radius:24px 24px 0 0;
+  border:1px solid var(--line);border-bottom:none;
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(28px);transition:transform .24s cubic-bezier(.22,.8,.26,1);
+  box-shadow:0 -12px 36px rgba(0,0,0,.22);
+}
+.sheet-bg.on .sheet{transform:translateY(0)}
+.sh-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 18px 12px;background:var(--card);border-bottom:1px solid var(--line);
+}
+.sh-head h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.sh-head small{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-weight:500}
+.sh-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font-size:18px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;flex:none;
+}
+.sh-filters{
+  background:var(--card);padding:10px 14px 12px;border-bottom:1px solid var(--line);
+  display:grid;gap:8px;
+}
+.sh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sh-tab{
+  padding:7px 4px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--mute);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+}
+.sh-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sh-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sh-chip{
+  padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--mute);font:inherit;font-size:12px;font-weight:700;cursor:pointer;
+}
+.sh-chip.on{background:rgba(186,122,99,.14);border-color:var(--gold);color:var(--ink)}
+.sh-q{
+  flex:1;min-width:110px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;outline:none;
+}
+.sh-q:focus{border-color:var(--gold)}
+.sh-list{
+  flex:1;overflow-y:auto;padding:12px 14px 18px;display:grid;gap:8px;align-content:start;
+  -webkit-overflow-scrolling:touch;
+}
+.li-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.li-main{min-width:0;flex:1}
+.li-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.li-badge{
+  font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;
+  background:rgba(48,43,39,.09);color:var(--navy);
+}
+.li-badge.t-전세{background:rgba(59,110,140,.12);color:#2B5C78}
+.li-badge.t-월세{background:rgba(186,122,99,.16);color:#8C4D38}
+.li-nm{font-size:13.5px;font-weight:700;color:var(--ink)}
+.li-pr{font-size:15.5px;font-weight:900;color:var(--navy);margin-top:3px;letter-spacing:-.02em}
+.li-meta{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.li-ask{
+  flex:none;padding:7px 11px;border-radius:10px;background:#FEE500;color:#191600;
+  font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;
+}
+.sh-empty{text-align:center;color:var(--mute);font-size:13.5px;padding:34px 12px}
+.sh-foot{
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:var(--card);border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);
+}
+.sh-foot a{
+  background:var(--navy);color:#fff;text-decoration:none;padding:8px 13px;border-radius:10px;
+  font-weight:700;font-size:12.5px;white-space:nowrap;
+}
+
 .toast{
   position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
   transform:translate(-50%,16px);
@@ -398,7 +486,7 @@ footer{
   </div>
 
   <div class="links">
-    <div class="lk">
+    <button class="lk" type="button" data-open-listings="전체">
       <span class="ic">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
       </span>
@@ -407,11 +495,12 @@ footer{
         <small>매매 230 · 전세 19 · 월세 6 (12/23 기준)</small>
       </span>
       <span class="stat">255건</span>
-    </div>
+      <span class="go">›</span>
+    </button>
     <div class="vgrid">
-      <div class="vcell"><small>진달래마을</small><b>77</b><span>매매 69·전 4·월 4</span></div>
-      <div class="vcell"><small>라일락마을</small><b>81</b><span>매매 71·전 10</span></div>
-      <div class="vcell"><small>다정한마을</small><b>97</b><span>매매 90·전 5·월 2</span></div>
+      <button class="vcell" type="button" data-open-listings="진달래마을"><small>진달래마을</small><b>77</b><span>매매 69·전 4·월 4</span></button>
+      <button class="vcell" type="button" data-open-listings="라일락마을"><small>라일락마을</small><b>81</b><span>매매 71·전 10</span></button>
+      <button class="vcell" type="button" data-open-listings="다정한마을"><small>다정한마을</small><b>97</b><span>매매 90·전 5·월 2</span></button>
     </div>
     <a class="lk" href="https://blog.naver.com/real_heejung" target="_blank" rel="noopener">
       <span class="ic">
@@ -430,6 +519,38 @@ footer{
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
     실거래가: 국토교통부 공개 자료(12/19) · 매물: 네이버 부동산(12/23)
   </footer>
+</div>
+
+<div class="sheet-bg" id="lsModal" role="dialog" aria-modal="true" aria-labelledby="lsTitle">
+  <div class="sheet">
+    <div class="sh-head">
+      <div>
+        <h3 id="lsTitle">상동 3개 마을 현재 매물</h3>
+        <small id="lsSub">불러오는 중...</small>
+      </div>
+      <button class="sh-close" type="button" id="lsClose" aria-label="닫기">×</button>
+    </div>
+    <div class="sh-filters">
+      <div class="sh-tabs" id="lsTabs">
+        <button class="sh-tab on" type="button" data-v="전체">전체</button>
+        <button class="sh-tab" type="button" data-v="진달래마을">진달래</button>
+        <button class="sh-tab" type="button" data-v="라일락마을">라일락</button>
+        <button class="sh-tab" type="button" data-v="다정한마을">다정한</button>
+      </div>
+      <div class="sh-row" id="lsTrades">
+        <button class="sh-chip on" type="button" data-t="전체">전체</button>
+        <button class="sh-chip" type="button" data-t="매매">매매</button>
+        <button class="sh-chip" type="button" data-t="전세">전세</button>
+        <button class="sh-chip" type="button" data-t="월세">월세</button>
+        <input class="sh-q" id="lsQ" type="search" placeholder="단지명 검색" aria-label="단지명 검색">
+      </div>
+    </div>
+    <div class="sh-list" id="lsList"><div class="sh-empty">매물을 불러오는 중이에요...</div></div>
+    <div class="sh-foot">
+      <span id="lsCount">0건 표시</span>
+      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">찾는 집 카톡 문의</a>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -491,6 +612,75 @@ const show=()=>{
   }));
 };
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(show,3200);
+
+// 매물 목록 모달
+const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ');
+let lsData=null,lsV='전체',lsT='전체';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const renderListings=()=>{
+  if(!lsData)return;
+  const q=lsQ.value.trim().toLowerCase();
+  const rows=lsData.items.filter(it=>{
+    if(lsV!=='전체'&&it.v!==lsV)return false;
+    if(lsT!=='전체'&&it.t!==lsT)return false;
+    if(q&&!(it.c+' '+it.v+' '+it.d).toLowerCase().includes(q))return false;
+    return true;
+  });
+  lsCount.textContent=`${rows.length}건 표시`;
+  if(!rows.length){
+    lsList.innerHTML='<div class="sh-empty">조건에 맞는 매물이 없어요.<br>다른 필터를 눌러 보세요!</div>';
+    return;
+  }
+  lsList.innerHTML=rows.map(it=>{
+    const meta=[];
+    if(it.py)meta.push(`${it.py}평형`);
+    if(it.ex)meta.push(`전용 ${it.ex}㎡`);
+    if(it.d)meta.push(`${it.d}동`);
+    if(it.f)meta.push(it.f);
+    if(it.dir)meta.push(it.dir);
+    return `<div class="li-card">
+      <div class="li-main">
+        <div class="li-top"><span class="li-badge t-${esc(it.t)}">${esc(it.t)}</span><span class="li-nm">${esc(it.c)}</span></div>
+        <div class="li-pr">${esc(it.p)}</div>
+        <div class="li-meta">${esc(meta.join(' · '))}</div>
+      </div>
+      <a class="li-ask" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">문의</a>
+    </div>`;
+  }).join('');
+};
+
+const syncTabs=()=>{
+  document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.classList.toggle('on',b.dataset.v===lsV));
+  document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.classList.toggle('on',b.dataset.t===lsT));
+};
+
+const openListings=async(village='전체')=>{
+  lsV=village;lsT='전체';lsQ.value='';syncTabs();
+  lsModal.classList.add('on');document.body.style.overflow='hidden';
+  if(!lsData){
+    try{
+      const r=await fetch('listings.json?v=2026-12-23');
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      lsData=await r.json();
+      lsSub.textContent=`${lsData.date} 기준 · 총 ${lsData.total}건 (공개 매물)`;
+    }catch(e){
+      lsSub.textContent='불러오지 못했어요';
+      lsList.innerHTML='<div class="sh-empty">매물 목록을 불러오지 못했어요.<br>잠시 후 다시 눌러 주세요.</div>';
+      return;
+    }
+  }
+  renderListings();
+};
+
+const closeListings=()=>{lsModal.classList.remove('on');document.body.style.overflow=''};
+document.querySelectorAll('[data-open-listings]').forEach(el=>el.addEventListener('click',()=>openListings(el.dataset.openListings)));
+$('lsClose').addEventListener('click',closeListings);
+lsModal.addEventListener('click',e=>{if(e.target===lsModal)closeListings()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lsModal.classList.contains('on'))closeListings()});
+document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();renderListings()}));
+document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{lsT=b.dataset.t;syncTabs();renderListings()}));
+lsQ.addEventListener('input',renderListings);
 </script>
 </body>
 </html>
