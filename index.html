@@ -453,7 +453,7 @@ button.vcell{text-align:center}
           <div class="r1"><span class="nm">다정한삼성래미안</span><span class="pr">7억 8,000만</span></div>
           <div class="r2"><span>84.93㎡(34평) · 21층 · 12.03</span><span class="tag">최근 실거래</span></div>
         </div>
-        <button class="tx-more" type="button" data-open-tx="all">실거래가 209건 · 신고가 15건 전체 보기 ›</button>
+        <button class="tx-more" type="button" data-open-tx="all">실거래가 267건 · 신고가 19건 전체 보기 ›</button>
 
         <div class="sec">오늘의 상동 · 부천 뉴스</div>
         <a class="nw" href="https://www.kyeonggi.com/article/20261221580078" target="_blank" rel="noopener">
@@ -512,9 +512,9 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 116 · 전세 60 · 월세 33 · 신고가 15건 (12/19)</small>
+        <small>매매 195 · 전세 47 · 월세 25 · 신고가 19건 (12/24)</small>
       </span>
-      <span class="stat">209건</span>
+      <span class="stat">267건</span>
       <span class="go">›</span>
     </button>
     <button class="lk" type="button" data-open-listings="전체">
@@ -548,7 +548,7 @@ button.vcell{text-align:center}
   <footer>
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(12/19) · 매물: 네이버 부동산(12/23)
+    실거래가: 국토교통부 공개 자료(12/24) · 매물: 네이버 부동산(12/23)
   </footer>
 </div>
 
@@ -812,7 +812,7 @@ const openTx=async(mode='all')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2026-12-19');
+      const r=await fetch('real_tx.json?v=2026-12-24');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부 공개 자료(${txData.as_of}) · 총 ${txData.total}건 · 신고가 ${txData.high_count}건`;
