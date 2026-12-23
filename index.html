@@ -628,14 +628,19 @@ button.vcell{text-align:center}
         <button class="sh-chip" type="button" data-t="월세">월세</button>
       </div>
       <div class="sh-row">
-        <select class="sh-sel" id="txPy" aria-label="평형 선택">
+        <select class="sh-sel" id="txCx" aria-label="단지 선택" style="flex:1.4;min-width:0">
+          <option value="전체">단지 전체</option>
+        </select>
+        <select class="sh-sel" id="txPy" aria-label="평형 선택" style="flex:0.9;min-width:0">
           <option value="전체">평형 전체</option>
           <option value="20평대">20평대</option>
           <option value="30평대">30평대</option>
           <option value="40평대">40평대</option>
           <option value="50평대+">50평대+</option>
         </select>
-        <input class="sh-q" id="txQ" type="search" placeholder="단지명·마을 검색" aria-label="단지명 또는 마을 검색">
+      </div>
+      <div class="sh-row">
+        <input class="sh-q" id="txQ" type="search" placeholder="단지명·마을·면적 검색" aria-label="단지명 또는 마을 검색" style="width:100%">
       </div>
     </div>
     <div class="sh-list" id="txList"><div class="sh-empty">실거래가를 불러오는 중이에요...</div></div>
@@ -791,18 +796,39 @@ lsList.addEventListener('click',e=>{
 });
 
 // 실거래가 · 신고가 모달
-const txModal=$('txModal'),txList=$('txList'),txSub=$('txSub'),txCount=$('txCount'),txQ=$('txQ'),txPy=$('txPy');
+const txModal=$('txModal'),txList=$('txList'),txSub=$('txSub'),txCount=$('txCount'),txQ=$('txQ'),txPy=$('txPy'),txCx=$('txCx');
 let txData=null,txM='core',txT='전체';
+
+const inTxMode=it=>{
+  const isCancel=it.n==='해제';
+  if(txM==='core'&&(it.s!==1||isCancel))return false;
+  if(txM==='high'&&!String(it.n||'').includes('신고가'))return false;
+  if(txM==='cancel'&&!isCancel)return false;
+  return true;
+};
+
+const rebuildTxComplexes=(reset=false)=>{
+  if(!txData)return;
+  const prev=reset?'전체':(txCx.value||'전체');
+  const counts={};
+  txData.items.forEach(it=>{
+    if(!inTxMode(it))return;
+    counts[it.c]=(counts[it.c]||0)+1;
+  });
+  const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'ko'));
+  txCx.innerHTML='<option value="전체">단지 전체 ('+names.length+')</option>'+
+    names.map(n=>`<option value="${esc(n)}">${esc(n)} (${counts[n]})</option>`).join('');
+  txCx.value=names.includes(prev)?prev:'전체';
+};
 
 const renderTx=()=>{
   if(!txData)return;
   const q=txQ.value.trim().toLowerCase();
   const py=txPy.value;
+  const cx=txCx.value;
   const rows=txData.items.filter(it=>{
-    const isCancel=it.n==='해제';
-    if(txM==='core'&&(it.s!==1||isCancel))return false;
-    if(txM==='high'&&!String(it.n||'').includes('신고가'))return false;
-    if(txM==='cancel'&&!isCancel)return false;
+    if(!inTxMode(it))return false;
+    if(cx!=='전체'&&it.c!==cx)return false;
     if(txT!=='전체'&&it.t!==txT)return false;
     if(py!=='전체'&&it.pg!==py)return false;
     if(q&&!(it.c+' '+it.v+' '+it.a).toLowerCase().includes(q))return false;
@@ -850,6 +876,7 @@ const openTx=async(mode='core')=>{
       return;
     }
   }
+  rebuildTxComplexes(true);
   renderTx();
 };
 
@@ -858,8 +885,9 @@ document.querySelectorAll('[data-open-tx]').forEach(el=>el.addEventListener('cli
 $('txClose').addEventListener('click',closeTx);
 txModal.addEventListener('click',e=>{if(e.target===txModal)closeTx()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&txModal.classList.contains('on'))closeTx()});
-document.querySelectorAll('#txMode .sh-tab').forEach(b=>b.addEventListener('click',()=>{txM=b.dataset.m;syncTxTabs();renderTx()}));
+document.querySelectorAll('#txMode .sh-tab').forEach(b=>b.addEventListener('click',()=>{txM=b.dataset.m;syncTxTabs();rebuildTxComplexes(false);renderTx()}));
 document.querySelectorAll('#txTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{txT=b.dataset.t;syncTxTabs();renderTx()}));
+txCx.addEventListener('change',renderTx);
 txPy.addEventListener('change',renderTx);
 txQ.addEventListener('input',renderTx);
 const sellKakao=$('sellKakao');
