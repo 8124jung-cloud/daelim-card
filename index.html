@@ -480,7 +480,7 @@ button.vcell{text-align:center}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>
       문자 보내기
     </a>
-    <a class="act wide kakao" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">
+    <a class="act wide kakao" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.7c-.1.3.3.6.6.4l4.3-2.9c.3 0 .6.1.9.1 5 0 9-3.1 9-7s-4-7.3-9-7.3z"/></svg>
       카톡 상담
     </a>
@@ -572,7 +572,7 @@ button.vcell{text-align:center}
     <div class="sh-list" id="lsList"><div class="sh-empty">매물을 불러오는 중이에요...</div></div>
     <div class="sh-foot">
       <span id="lsCount">0건 표시</span>
-      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">찾는 집 카톡 문의</a>
+      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">찾는 집 카톡 문의</a>
     </div>
   </div>
 </div>
@@ -611,7 +611,7 @@ button.vcell{text-align:center}
     <div class="sh-list" id="txList"><div class="sh-empty">실거래가를 불러오는 중이에요...</div></div>
     <div class="sh-foot">
       <span id="txCount">0건 표시</span>
-      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">이 시세 카톡 문의</a>
+      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">이 시세 카톡 문의</a>
     </div>
   </div>
 </div>
@@ -708,7 +708,7 @@ const renderListings=()=>{
         <div class="li-pr">${esc(it.p)}</div>
         <div class="li-meta">${esc(meta.join(' · '))}</div>
       </div>
-      <a class="li-ask" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener">문의</a>
+      <a class="li-ask" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">문의</a>
     </div>`;
   }).join('');
 };
