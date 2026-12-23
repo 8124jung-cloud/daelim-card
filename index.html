@@ -371,9 +371,14 @@ button.vcell{text-align:center}
 .li-nm{font-size:13.5px;font-weight:700;color:var(--ink)}
 .li-pr{font-size:15.5px;font-weight:900;color:var(--navy);margin-top:3px;letter-spacing:-.02em}
 .li-meta{font-size:12px;color:var(--mute);margin-top:2px;line-height:1.4}
+.li-btns{display:flex;flex-direction:column;gap:5px;flex:none}
 .li-ask{
-  flex:none;padding:7px 11px;border-radius:10px;background:#FEE500;color:#191600;
-  font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;
+  padding:6px 11px;border-radius:10px;background:#FEE500;color:#191600;
+  font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap;text-align:center;
+}
+.li-sms{
+  padding:5px 11px;border-radius:10px;background:var(--navy);color:#fff;
+  font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;text-align:center;
 }
 .sh-empty{text-align:center;color:var(--mute);font-size:13.5px;padding:34px 12px}
 .sh-foot{
@@ -702,13 +707,19 @@ const renderListings=()=>{
     if(it.d)meta.push(`${it.d}동`);
     if(it.f)meta.push(it.f);
     if(it.dir)meta.push(it.dir);
+    const metaStr=meta.join(' · ');
+    const msg=`[매물 문의] ${it.c} ${it.t} ${it.p}${metaStr?' ('+metaStr+')':''}`;
+    const smsHref=`sms:01024288124?body=${encodeURIComponent(msg)}`;
     return `<div class="li-card">
       <div class="li-main">
         <div class="li-top"><span class="li-badge t-${esc(it.t)}">${esc(it.t)}</span><span class="li-nm">${esc(it.c)}</span></div>
         <div class="li-pr">${esc(it.p)}</div>
-        <div class="li-meta">${esc(meta.join(' · '))}</div>
+        <div class="li-meta">${esc(metaStr)}</div>
       </div>
-      <a class="li-ask" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">문의</a>
+      <div class="li-btns">
+        <a class="li-ask" data-copy-msg="${esc(msg)}" href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡</a>
+        <a class="li-sms" href="${smsHref}">문자</a>
+      </div>
     </div>`;
   }).join('');
 };
@@ -744,6 +755,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lsModal.classList.c
 document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();renderListings()}));
 document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{lsT=b.dataset.t;syncTabs();renderListings()}));
 lsQ.addEventListener('input',renderListings);
+lsList.addEventListener('click',e=>{
+  const a=e.target.closest('[data-copy-msg]');
+  if(!a)return;
+  const msg=a.dataset.copyMsg;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).catch(()=>{});
+  }
+  toast('매물 정보 복사됨! 카톡에 붙여 넣으세요');
+});
 
 // 실거래가 · 신고가 모달
 const txModal=$('txModal'),txList=$('txList'),txSub=$('txSub'),txCount=$('txCount'),txQ=$('txQ'),txPy=$('txPy');
