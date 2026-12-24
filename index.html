@@ -594,7 +594,10 @@ button.vcell{text-align:center}
         <button class="sh-chip" type="button" data-t="매매">매매</button>
         <button class="sh-chip" type="button" data-t="전세">전세</button>
         <button class="sh-chip" type="button" data-t="월세">월세</button>
-        <input class="sh-q" id="lsQ" type="search" placeholder="단지명 검색" aria-label="단지명 검색">
+        <select class="sh-sel" id="lsCx" aria-label="단지 선택"><option value="전체">단지 전체</option></select>
+      </div>
+      <div class="sh-row">
+        <input class="sh-q" id="lsQ" type="search" placeholder="단지명·동 검색 (예: 2124, 쌍용)" aria-label="단지명·동 검색">
       </div>
     </div>
     <div class="sh-list" id="lsList"><div class="sh-empty">매물을 불러오는 중이에요...</div></div>
@@ -712,16 +715,32 @@ const show=()=>{
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(show,3200);
 
 // 매물 목록 모달
-const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ');
+const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ'),lsCx=$('lsCx');
 let lsData=null,lsV='전체',lsT='전체';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const rebuildLsComplexes=(reset=false)=>{
+  if(!lsData)return;
+  const prev=reset?'전체':(lsCx.value||'전체');
+  const counts={};
+  lsData.items.forEach(it=>{
+    if(lsV!=='전체'&&it.v!==lsV)return;
+    counts[it.c]=(counts[it.c]||0)+1;
+  });
+  const names=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'ko'));
+  lsCx.innerHTML='<option value="전체">단지 전체 ('+names.length+')</option>'+
+    names.map(n=>`<option value="${esc(n)}">${esc(n)} (${counts[n]})</option>`).join('');
+  lsCx.value=names.includes(prev)?prev:'전체';
+};
 
 const renderListings=()=>{
   if(!lsData)return;
   const q=lsQ.value.trim().toLowerCase();
+  const cx=lsCx.value||'전체';
   const rows=lsData.items.filter(it=>{
     if(lsV!=='전체'&&it.v!==lsV)return false;
     if(lsT!=='전체'&&it.t!==lsT)return false;
+    if(cx!=='전체'&&it.c!==cx)return false;
     if(q&&!(it.c+' '+it.v+' '+it.d).toLowerCase().includes(q))return false;
     return true;
   });
@@ -774,6 +793,7 @@ const openListings=async(village='전체')=>{
       return;
     }
   }
+  rebuildLsComplexes(true);
   renderListings();
 };
 
@@ -782,8 +802,9 @@ document.querySelectorAll('[data-open-listings]').forEach(el=>el.addEventListene
 $('lsClose').addEventListener('click',closeListings);
 lsModal.addEventListener('click',e=>{if(e.target===lsModal)closeListings()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lsModal.classList.contains('on'))closeListings()});
-document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();renderListings()}));
+document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();rebuildLsComplexes(false);renderListings()}));
 document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{lsT=b.dataset.t;syncTabs();renderListings()}));
+lsCx.addEventListener('change',renderListings);
 lsQ.addEventListener('input',renderListings);
 lsList.addEventListener('click',e=>{
   const a=e.target.closest('[data-copy-msg]');
