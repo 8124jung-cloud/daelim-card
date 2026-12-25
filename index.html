@@ -765,12 +765,12 @@ const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCoun
 let lsData=null,lsV='전체',lsT='전체';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normPy=(cx,ex,fb)=>{
-  const e=Math.round(Number(ex)||0);
-  if(cx==='다정한쌍용'){if(e>=95&&e<=108)return'41';if(e>=128&&e<=142)return'52';if(e>=150&&e<=165)return'60';}
+  const raw=Number(ex)||0,e=Math.round(raw);
+  if(cx==='다정한쌍용'){if(e>=95&&e<=108)return'41';if(e>=128&&e<=142)return raw<134.915?'51':'52';if(e>=150&&e<=165)return'60';}
   if(cx==='라일락신성미소지움'&&e>=55&&e<=65)return'26';
   if((cx==='다정한경남아너스빌'||cx==='라일락경남아너스빌')&&e>=80&&e<=89)return'33';
   if(cx==='라일락서해그랑블'){if(e>=106&&e<=118)return'43';if(e>=122&&e<=134)return'49';}
-  if(cx==='진달래대우'){if(e>=95&&e<=105)return'39';if(e>=125&&e<=136)return'50';if(e>=150&&e<=162)return'60';}
+  if(cx==='진달래대우'){if(e>=95&&e<=105)return'39';if(e>=125&&e<=136)return'49';if(e>=150&&e<=162)return'59';}
   if(cx==='진달래써미트빌'){if(e>=95&&e<=108)return'38';if(e>=115&&e<=128)return'44';}
   if((cx==='다정한금강KCC'||cx==='다정한삼성래미안'||cx==='라일락대우,유림'||cx==='라일락동양덱스빌'||cx==='진달래대림e-편한세상'||cx==='진달래신동아파밀리에'||cx==='진달래효성')&&e>=80&&e<=89)return'34';
   return fb!=null&&!Number.isNaN(Number(fb))?String(Math.round(Number(fb))):'';
