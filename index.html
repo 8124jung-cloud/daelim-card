@@ -617,6 +617,10 @@ button.vcell{text-align:center}
         <select class="sh-sel" id="lsCx" aria-label="단지 선택"><option value="전체">단지 전체</option></select>
       </div>
       <div class="sh-row">
+        <select class="sh-sel" id="lsPy" aria-label="평수 선택" style="flex:1;min-width:0"><option value="전체">평수 전체</option></select>
+        <select class="sh-sel" id="lsDong" aria-label="동 선택" style="flex:1;min-width:0"><option value="전체">동 전체</option></select>
+      </div>
+      <div class="sh-row">
         <input class="sh-q" id="lsQ" type="search" placeholder="단지명·동 검색 (예: 2124, 쌍용)" aria-label="단지명·동 검색">
       </div>
     </div>
@@ -757,9 +761,10 @@ const show=()=>{
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(show,3200);
 
 // 매물 목록 모달
-const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ'),lsCx=$('lsCx');
+const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ'),lsCx=$('lsCx'),lsPy=$('lsPy'),lsDong=$('lsDong');
 let lsData=null,lsV='전체',lsT='전체';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtPy=p=>p!=null&&!Number.isNaN(Number(p))?String(Math.round(Number(p))):'';
 
 const rebuildLsComplexes=(reset=false)=>{
   if(!lsData)return;
@@ -775,14 +780,58 @@ const rebuildLsComplexes=(reset=false)=>{
   lsCx.value=names.includes(prev)?prev:'전체';
 };
 
+const rebuildLsPy=(reset=false)=>{
+  if(!lsData)return;
+  const prev=reset?'전체':(lsPy.value||'전체');
+  const cx=lsCx.value||'전체';
+  const counts={};
+  lsData.items.forEach(it=>{
+    if(lsV!=='전체'&&it.v!==lsV)return;
+    if(lsT!=='전체'&&it.t!==lsT)return;
+    if(cx!=='전체'&&it.c!==cx)return;
+    const py=fmtPy(it.py);
+    if(!py)return;
+    counts[py]=(counts[py]||0)+1;
+  });
+  const pys=Object.keys(counts).sort((a,b)=>Number(a)-Number(b));
+  lsPy.innerHTML='<option value="전체">평수 전체 ('+pys.length+')</option>'+
+    pys.map(p=>`<option value="${esc(p)}">${esc(p)}평 (${counts[p]})</option>`).join('');
+  lsPy.value=pys.includes(prev)?prev:'전체';
+};
+
+const rebuildLsDong=(reset=false)=>{
+  if(!lsData)return;
+  const prev=reset?'전체':(lsDong.value||'전체');
+  const cx=lsCx.value||'전체';
+  const py=lsPy.value||'전체';
+  const counts={};
+  lsData.items.forEach(it=>{
+    if(lsV!=='전체'&&it.v!==lsV)return;
+    if(lsT!=='전체'&&it.t!==lsT)return;
+    if(cx!=='전체'&&it.c!==cx)return;
+    if(py!=='전체'&&fmtPy(it.py)!==py)return;
+    const d=String(it.d||'').trim();
+    if(!d)return;
+    counts[d]=(counts[d]||0)+1;
+  });
+  const dongs=Object.keys(counts).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
+  lsDong.innerHTML='<option value="전체">동 전체 ('+dongs.length+')</option>'+
+    dongs.map(d=>`<option value="${esc(d)}">${esc(d.endsWith('동')?d:d+'동')} (${counts[d]})</option>`).join('');
+  lsDong.value=dongs.includes(prev)?prev:'전체';
+};
+
 const renderListings=()=>{
   if(!lsData)return;
   const q=lsQ.value.trim().toLowerCase();
   const cx=lsCx.value||'전체';
+  const py=lsPy.value||'전체';
+  const dong=lsDong.value||'전체';
   const rows=lsData.items.filter(it=>{
     if(lsV!=='전체'&&it.v!==lsV)return false;
     if(lsT!=='전체'&&it.t!==lsT)return false;
     if(cx!=='전체'&&it.c!==cx)return false;
+    if(py!=='전체'&&fmtPy(it.py)!==py)return false;
+    if(dong!=='전체'&&String(it.d||'').trim()!==dong)return false;
     if(q&&!(it.c+' '+it.v+' '+it.d).toLowerCase().includes(q))return false;
     return true;
   });
@@ -836,6 +885,8 @@ const openListings=async(village='전체')=>{
     }
   }
   rebuildLsComplexes(true);
+  rebuildLsPy(true);
+  rebuildLsDong(true);
   renderListings();
 };
 
@@ -844,9 +895,11 @@ document.querySelectorAll('[data-open-listings]').forEach(el=>el.addEventListene
 $('lsClose').addEventListener('click',closeListings);
 lsModal.addEventListener('click',e=>{if(e.target===lsModal)closeListings()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lsModal.classList.contains('on'))closeListings()});
-document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();rebuildLsComplexes(false);renderListings()}));
-document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{lsT=b.dataset.t;syncTabs();renderListings()}));
-lsCx.addEventListener('change',renderListings);
+document.querySelectorAll('#lsTabs .sh-tab').forEach(b=>b.addEventListener('click',()=>{lsV=b.dataset.v;syncTabs();rebuildLsComplexes(false);rebuildLsPy(false);rebuildLsDong(false);renderListings()}));
+document.querySelectorAll('#lsTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{lsT=b.dataset.t;syncTabs();rebuildLsPy(false);rebuildLsDong(false);renderListings()}));
+lsCx.addEventListener('change',()=>{rebuildLsPy(false);rebuildLsDong(false);renderListings()});
+lsPy.addEventListener('change',()=>{rebuildLsDong(false);renderListings()});
+lsDong.addEventListener('change',renderListings);
 lsQ.addEventListener('input',renderListings);
 lsList.addEventListener('click',e=>{
   const a=e.target.closest('[data-copy-msg]');
