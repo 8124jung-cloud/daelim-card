@@ -923,6 +923,8 @@ const inTxMode=it=>{
   return true;
 };
 
+const txPyOf=it=>{const m=String(it.a||'').match(/(\d+(?:\.\d+)?)\s*평/);return m?String(Math.round(Number(m[1]))):''};
+
 const rebuildTxComplexes=(reset=false)=>{
   if(!txData)return;
   const prev=reset?'전체':(txCx.value||'전체');
@@ -937,16 +939,35 @@ const rebuildTxComplexes=(reset=false)=>{
   txCx.value=names.includes(prev)?prev:'전체';
 };
 
+const rebuildTxPy=(reset=false)=>{
+  if(!txData)return;
+  const prev=reset?'전체':(txPy.value||'전체');
+  const cx=txCx.value||'전체';
+  const counts={};
+  txData.items.forEach(it=>{
+    if(!inTxMode(it))return;
+    if(cx!=='전체'&&it.c!==cx)return;
+    if(txT!=='전체'&&it.t!==txT)return;
+    const py=txPyOf(it);
+    if(!py)return;
+    counts[py]=(counts[py]||0)+1;
+  });
+  const pys=Object.keys(counts).sort((a,b)=>Number(a)-Number(b));
+  txPy.innerHTML='<option value="전체">평형 전체 ('+pys.length+')</option>'+
+    pys.map(p=>`<option value="${esc(p)}">${esc(p)}평 (${counts[p]})</option>`).join('');
+  txPy.value=pys.includes(prev)?prev:'전체';
+};
+
 const renderTx=()=>{
   if(!txData)return;
   const q=txQ.value.trim().toLowerCase();
-  const py=txPy.value;
-  const cx=txCx.value;
+  const py=txPy.value||'전체';
+  const cx=txCx.value||'전체';
   const rows=txData.items.filter(it=>{
     if(!inTxMode(it))return false;
     if(cx!=='전체'&&it.c!==cx)return false;
     if(txT!=='전체'&&it.t!==txT)return false;
-    if(py!=='전체'&&it.pg!==py)return false;
+    if(py!=='전체'&&txPyOf(it)!==py)return false;
     if(q&&!(it.c+' '+it.v+' '+it.a).toLowerCase().includes(q))return false;
     return true;
   });
@@ -993,6 +1014,7 @@ const openTx=async(mode='core')=>{
     }
   }
   rebuildTxComplexes(true);
+  rebuildTxPy(true);
   renderTx();
 };
 
@@ -1001,9 +1023,9 @@ document.querySelectorAll('[data-open-tx]').forEach(el=>el.addEventListener('cli
 $('txClose').addEventListener('click',closeTx);
 txModal.addEventListener('click',e=>{if(e.target===txModal)closeTx()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&txModal.classList.contains('on'))closeTx()});
-document.querySelectorAll('#txMode .sh-tab').forEach(b=>b.addEventListener('click',()=>{txM=b.dataset.m;syncTxTabs();rebuildTxComplexes(false);renderTx()}));
-document.querySelectorAll('#txTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{txT=b.dataset.t;syncTxTabs();renderTx()}));
-txCx.addEventListener('change',renderTx);
+document.querySelectorAll('#txMode .sh-tab').forEach(b=>b.addEventListener('click',()=>{txM=b.dataset.m;syncTxTabs();rebuildTxComplexes(false);rebuildTxPy(false);renderTx()}));
+document.querySelectorAll('#txTrades .sh-chip').forEach(b=>b.addEventListener('click',()=>{txT=b.dataset.t;syncTxTabs();rebuildTxPy(false);renderTx()}));
+txCx.addEventListener('change',()=>{rebuildTxPy(false);renderTx()});
 txPy.addEventListener('change',renderTx);
 txQ.addEventListener('input',renderTx);
 const sellKakao=$('sellKakao');
