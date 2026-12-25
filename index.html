@@ -104,6 +104,10 @@ a{color:inherit}
   -webkit-tap-highlight-color:transparent;
 }
 .flip.on{transform:rotateY(180deg)}
+.flip:not(.on) .front{pointer-events:auto;z-index:2;visibility:visible}
+.flip:not(.on) .back{pointer-events:none;z-index:1;visibility:hidden}
+.flip.on .front{pointer-events:none;z-index:1;visibility:hidden}
+.flip.on .back{pointer-events:auto;z-index:2;visibility:visible}
 .flip.peek{animation:peek 1.3s ease-in-out}
 @keyframes peek{30%{transform:rotateY(-20deg)}60%{transform:rotateY(7deg)}100%{transform:rotateY(0)}}
 .face{
@@ -980,7 +984,7 @@ const openNews=async idx=>{
     nwSub.textContent='불러오는 중...';
     nwSum.innerHTML='<li>뉴스 요약을 가져오고 있어요...</li>';
     try{
-      const r=await fetch('./news.json?t='+Date.now(),{cache:'no-store'});
+      const r=await fetch('./news.json?v=2&t='+Date.now(),{cache:'no-store'});
       if(!r.ok)throw new Error('fetch');
       nwData=await r.json();
     }catch(e){
