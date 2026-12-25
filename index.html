@@ -764,7 +764,18 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(show,3200)
 const lsModal=$('lsModal'),lsList=$('lsList'),lsSub=$('lsSub'),lsCount=$('lsCount'),lsQ=$('lsQ'),lsCx=$('lsCx'),lsPy=$('lsPy'),lsDong=$('lsDong');
 let lsData=null,lsV='전체',lsT='전체';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmtPy=p=>p!=null&&!Number.isNaN(Number(p))?String(Math.round(Number(p))):'';
+const normPy=(cx,ex,fb)=>{
+  const e=Math.round(Number(ex)||0);
+  if(cx==='다정한쌍용'){if(e>=95&&e<=108)return'41';if(e>=128&&e<=142)return'52';if(e>=150&&e<=165)return'60';}
+  if(cx==='라일락신성미소지움'&&e>=55&&e<=65)return'26';
+  if((cx==='다정한경남아너스빌'||cx==='라일락경남아너스빌')&&e>=80&&e<=89)return'33';
+  if(cx==='라일락서해그랑블'){if(e>=106&&e<=118)return'43';if(e>=122&&e<=134)return'49';}
+  if(cx==='진달래대우'){if(e>=95&&e<=105)return'39';if(e>=125&&e<=136)return'50';if(e>=150&&e<=162)return'60';}
+  if(cx==='진달래써미트빌'){if(e>=95&&e<=108)return'38';if(e>=115&&e<=128)return'44';}
+  if((cx==='다정한금강KCC'||cx==='다정한삼성래미안'||cx==='라일락대우,유림'||cx==='라일락동양덱스빌'||cx==='진달래대림e-편한세상'||cx==='진달래신동아파밀리에'||cx==='진달래효성')&&e>=80&&e<=89)return'34';
+  return fb!=null&&!Number.isNaN(Number(fb))?String(Math.round(Number(fb))):'';
+};
+const fmtPy=(p,cx,ex)=>normPy(cx,ex,p);
 
 const rebuildLsComplexes=(reset=false)=>{
   if(!lsData)return;
@@ -789,7 +800,7 @@ const rebuildLsPy=(reset=false)=>{
     if(lsV!=='전체'&&it.v!==lsV)return;
     if(lsT!=='전체'&&it.t!==lsT)return;
     if(cx!=='전체'&&it.c!==cx)return;
-    const py=fmtPy(it.py);
+    const py=fmtPy(it.py,it.c,it.ex);
     if(!py)return;
     counts[py]=(counts[py]||0)+1;
   });
@@ -809,7 +820,7 @@ const rebuildLsDong=(reset=false)=>{
     if(lsV!=='전체'&&it.v!==lsV)return;
     if(lsT!=='전체'&&it.t!==lsT)return;
     if(cx!=='전체'&&it.c!==cx)return;
-    if(py!=='전체'&&fmtPy(it.py)!==py)return;
+    if(py!=='전체'&&fmtPy(it.py,it.c,it.ex)!==py)return;
     const d=String(it.d||'').trim();
     if(!d)return;
     counts[d]=(counts[d]||0)+1;
@@ -830,7 +841,7 @@ const renderListings=()=>{
     if(lsV!=='전체'&&it.v!==lsV)return false;
     if(lsT!=='전체'&&it.t!==lsT)return false;
     if(cx!=='전체'&&it.c!==cx)return false;
-    if(py!=='전체'&&fmtPy(it.py)!==py)return false;
+    if(py!=='전체'&&fmtPy(it.py,it.c,it.ex)!==py)return false;
     if(dong!=='전체'&&String(it.d||'').trim()!==dong)return false;
     if(q&&!(it.c+' '+it.v+' '+it.d).toLowerCase().includes(q))return false;
     return true;
@@ -923,7 +934,12 @@ const inTxMode=it=>{
   return true;
 };
 
-const txPyOf=it=>{const m=String(it.a||'').match(/(\d+(?:\.\d+)?)\s*평/);return m?String(Math.round(Number(m[1]))):''};
+const txPyOf=it=>{
+  const s=String(it.a||'');
+  const em=s.match(/(\d+(?:\.\d+)?)\s*㎡/);
+  const pm=s.match(/(\d+(?:\.\d+)?)\s*평/);
+  return normPy(it.c,em?Number(em[1]):0,pm?Number(pm[1]):null);
+};
 
 const rebuildTxComplexes=(reset=false)=>{
   if(!txData)return;
