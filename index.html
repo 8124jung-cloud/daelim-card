@@ -434,7 +434,7 @@ button.vcell{text-align:center}
 <div class="wrap">
 
   <button class="tick" id="tick" type="button" aria-label="오늘의 상동 시세, 누르면 명함 뒷면이 열려요">
-    <div class="top"><span class="live"><i></i>LIVE</span><span>12월 25일 기준 · 상동 3개 마을</span></div>
+    <div class="top"><span class="live"><i></i>LIVE</span><span>12월 26일 기준 · 상동 3개 마을</span></div>
     <div class="big"><span class="arr">▲</span><b>255건</b><span>현재 매물 · 신고가 19건</span></div>
     <div class="roll" id="roll"><div><em>신고가</em> 라일락신성미소지움 59㎡ 7억 6,000만</div></div>
   </button>
@@ -461,7 +461,7 @@ button.vcell{text-align:center}
       </section>
 
       <section class="face back" aria-label="명함 뒷면">
-        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 25일 기준</small></div>
+        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 26일 기준</small></div>
 
         <div class="sec">최근 신고가 · 주요 실거래</div>
         <!-- TOP3_DEALS_START -->
@@ -483,16 +483,16 @@ button.vcell{text-align:center}
         <div class="sec">오늘의 상동 · 부천 뉴스</div>
         <!-- NEWS_START -->
         <button class="nw" type="button" data-open-news="0">
-          <b>부천 중동신도시 재건축 판 커진다</b>
-          <small>서울신문 · 12.24<span>요약 보기 ›</span></small>
+          <b>재개발·재건축 갈등 예방 나선 부천시...정비사업 전문가지원단 확대</b>
+          <small>경기일보 · 12.25<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="1">
-          <b>부천 중동 1기 신도시, 특별정비구역 5곳 조건부 통과</b>
-          <small>프레시안 · 12.24<span>요약 보기 ›</span></small>
+          <b>서울 아파트값 하락폭 확대 … 부천은 0.08% 상승, 오정구만 하락</b>
+          <small>부천포커스 · 12.25<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="2">
-          <b>부천 중동 1기 신도시 재건축 ‘속도’…5개 구역 심의 통과</b>
-          <small>경기일보 · 12.24<span>요약 보기 ›</span></small>
+          <b>부천 중동신도시 재건축 판 커진다</b>
+          <small>서울Pn · 12.24<span>요약 보기 ›</span></small>
         </button>
         <!-- NEWS_END -->
 
@@ -539,7 +539,7 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 195 · 전세 49 · 월세 26 · 신고가 19건 (12/25)</small>
+        <small>매매 195 · 전세 49 · 월세 26 · 신고가 19건 (12/26)</small>
       </span>
       <span class="stat">270건</span>
       <span class="go">›</span>
@@ -550,15 +550,15 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 3개 마을 현재 매물</b>
-        <small>매매 230 · 전세 19 · 월세 6 (12/25 기준)</small>
+        <small>매매 230 · 전세 19 · 월세 6 (12/26 기준)</small>
       </span>
       <span class="stat">255건</span>
       <span class="go">›</span>
     </button>
     <div class="vgrid">
-      <button class="vcell" type="button" data-open-listings="진달래마을"><small>진달래마을</small><b>76</b><span>매매 68·전 4·월 4</span></button>
+      <button class="vcell" type="button" data-open-listings="진달래마을"><small>진달래마을</small><b>77</b><span>매매 69·전 4·월 4</span></button>
       <button class="vcell" type="button" data-open-listings="라일락마을"><small>라일락마을</small><b>84</b><span>매매 75·전 9</span></button>
-      <button class="vcell" type="button" data-open-listings="다정한마을"><small>다정한마을</small><b>95</b><span>매매 87·전 6·월 2</span></button>
+      <button class="vcell" type="button" data-open-listings="다정한마을"><small>다정한마을</small><b>94</b><span>매매 86·전 6·월 2</span></button>
     </div>
     <div class="lk">
       <span class="ic">
@@ -589,7 +589,7 @@ button.vcell{text-align:center}
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     TEL 032-323-8200 · FAX 032-327-2244<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(12/25) · 매물: 네이버 부동산(12/25)
+    실거래가: 국토교통부 공개 자료(12/26) · 매물: 네이버 부동산(12/26)
   </footer>
 </div>
 
@@ -885,7 +885,7 @@ const openListings=async(village='전체')=>{
   lsModal.classList.add('on');document.body.style.overflow='hidden';
   if(!lsData){
     try{
-      const r=await fetch('listings.json?v=2026-12-25');
+      const r=await fetch('listings.json?v=2026-12-26');
       if(!r.ok)throw new Error('HTTP '+r.status);
       lsData=await r.json();
       lsSub.textContent=`${lsData.date} 기준 · 총 ${lsData.total}건 (공개 매물)`;
@@ -1019,7 +1019,7 @@ const openTx=async(mode='core')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2026-12-25');
+      const r=await fetch('real_tx.json?v=2026-12-26');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
