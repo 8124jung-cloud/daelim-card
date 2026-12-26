@@ -242,6 +242,24 @@ a{color:inherit}
   padding:11px 13px;font-size:13.5px;line-height:1.55;color:var(--navy);word-break:keep-all;
 }
 .nw-note{font-size:11.5px;color:rgba(48,43,39,.55);margin:12px 2px 0;line-height:1.45}
+.ln-body{padding:16px 18px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ln-sec{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em;margin:14px 0 8px}
+.ln-sec:first-child{margin-top:0}
+.ln-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ln-box{
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+}
+.ln-box small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.ln-box b{display:block;margin-top:3px;font-size:15.5px;color:var(--navy);font-weight:900;letter-spacing:-.02em}
+.ln-list{margin:0;padding:0;list-style:none;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.ln-list li{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);
+}
+.ln-list li:last-child{border-bottom:none}
+.ln-list li b{color:var(--navy);font-weight:800;white-space:nowrap}
+.ln-cond{margin:0;padding:12px 14px 12px 28px;border-radius:12px;background:rgba(186,122,99,.09);border:1px solid rgba(186,122,99,.22);font-size:12.5px;color:var(--ink);line-height:1.65}
+.ln-cond li+li{margin-top:4px}
 .sh-foot .nw-orig{
   background:#fff;color:var(--navy);border:1px solid rgba(48,43,39,.18);
   text-decoration:none;padding:8px 13px;border-radius:10px;
@@ -567,6 +585,16 @@ button.vcell{text-align:center}
       </span>
       <span class="go">›</span>
     </a>
+    <button class="lk" type="button" id="openLoanBtn" style="width:100%;text-align:left;cursor:pointer;font:inherit">
+      <span class="ic">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+      </span>
+      <span class="txt">
+        <b>대출금리 · 부대조건 안내</b>
+        <small>매매·전세 금리 · 부천 방공제 · 우대조건</small>
+      </span>
+      <span class="go">›</span>
+    </button>
     <div class="lk">
       <span class="ic">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
@@ -702,6 +730,49 @@ button.vcell{text-align:center}
     </div>
     <div class="sh-foot" style="gap:8px;justify-content:flex-end">
       <a class="nw-orig" id="nwOrig" href="#" target="_blank" rel="noopener noreferrer">원문 보기</a>
+      <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡 문의</a>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-bg" id="loanModal" role="dialog" aria-modal="true" aria-labelledby="loanHead">
+  <div class="sheet" style="height:auto;max-height:84dvh">
+    <div class="sh-head">
+      <div>
+        <h3 id="loanHead">대출금리 · 부대조건 안내</h3>
+        <small>2026.12.21 현장 기준표 · 은행·신용도별 상이</small>
+      </div>
+      <button class="sh-close" id="loanClose" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="ln-body">
+      <div class="ln-sec">매매 주택담보대출 (전자계약 시 -0.2%p 우대)</div>
+      <div class="ln-grid">
+        <div class="ln-box"><small>5년 고정형</small><b>연 5.16%~</b></div>
+        <div class="ln-box"><small>12개월 변동형</small><b>연 5.40%~</b></div>
+        <div class="ln-box"><small>전자계약 우대</small><b>-0.2%p 감면</b></div>
+        <div class="ln-box"><small>중도상환수수료</small><b>0.95%</b></div>
+      </div>
+
+      <div class="ln-sec">전세자금 · 오피스텔 담보대출</div>
+      <ul class="ln-list">
+        <li><span>안심전세</span><b>연 4.78%~</b></li>
+        <li><span>HF (주택금융공사)</span><b>연 4.77%~</b></li>
+        <li><span>SGI (서울보증)</span><b>연 4.83%~</b></li>
+        <li><span>오피스텔 담보</span><b>연 5.48%~</b></li>
+      </ul>
+
+      <div class="ln-sec">부천 한도 · 방공제 · 우대 부대조건</div>
+      <ul class="ln-cond">
+        <li><b>LTV (부천 비규제)</b> 최대 70% (무주택 기본 · DSR 별도)</li>
+        <li><b>방공제</b> 부천 과밀억제권역 기본 4,800만 원 · 일부 은행 보증 가입 시 면제 가능</li>
+        <li><b>은행 부대조건 예시</b> 급여이체 · 신용카드 사용 · 청약 또는 적금 가입</li>
+        <li><b>전세대출 참고</b> 2027.1.1~ 1주택자 전세대출 조건 강화 (실행 전 은행 확인)</li>
+      </ul>
+
+      <p class="nw-note">※ 기준일 이후 시장금리·은행 심사·신용도·DSR에 따라 실제 금리와 한도는 달라질 수 있습니다. 계약 전 상담으로 최신 기준을 확인해 드릴게요.</p>
+    </div>
+    <div class="sh-foot" style="gap:8px;justify-content:flex-end">
+      <a class="nw-orig" href="sms:01024288124?body=%5B%EB%8C%80%EC%B6%9C%20%EB%AC%B8%EC%9D%98%5D%20%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%A7%A4%EB%A7%A4%2F%EC%A0%84%EC%84%B8%20%EB%8C%80%EC%B6%9C%20%EC%A1%B0%EA%B1%B4%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A0%A4%EC%9A%94.">문자 문의</a>
       <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">카톡 문의</a>
     </div>
   </div>
@@ -1098,6 +1169,15 @@ document.querySelectorAll('[data-open-news]').forEach(el=>el.addEventListener('c
 $('nwClose').addEventListener('click',closeNews);
 nwModal.addEventListener('click',e=>{if(e.target===nwModal)closeNews()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nwModal.classList.contains('on'))closeNews()});
+
+// 대출금리 · 부대조건 모달
+const loanModal=$('loanModal');
+const openLoan=()=>{loanModal.classList.add('on');document.body.style.overflow='hidden'};
+const closeLoan=()=>{loanModal.classList.remove('on');document.body.style.overflow=''};
+$('openLoanBtn').addEventListener('click',openLoan);
+$('loanClose').addEventListener('click',closeLoan);
+loanModal.addEventListener('click',e=>{if(e.target===loanModal)closeLoan()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&loanModal.classList.contains('on'))closeLoan()});
 </script>
 </body>
 </html>
