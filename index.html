@@ -406,9 +406,12 @@ button.vcell{text-align:center}
 }
 .tx-vbtn.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .tx-charts{
-  flex:1;overflow-y:auto;padding:12px 14px 20px;display:grid;gap:12px;align-content:start;
-  -webkit-overflow-scrolling:touch;
+  padding:12px 14px 20px;display:grid;gap:12px;align-content:start;
 }
+.tx-scroll{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0;
+}
+.tx-scroll .sh-list{overflow-y:visible;flex:none}
 .tx-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .tx-kpi{
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;
@@ -707,6 +710,7 @@ button.vcell{text-align:center}
       </div>
       <button class="sh-close" type="button" id="txClose" aria-label="닫기">×</button>
     </div>
+    <div class="tx-scroll">
     <div class="sh-filters">
       <div class="tx-mode" id="txMode">
         <button class="sh-tab on" type="button" data-m="core">14개 단지</button>
@@ -742,6 +746,7 @@ button.vcell{text-align:center}
     </div>
     <div class="sh-list" id="txList"><div class="sh-empty">실거래가를 불러오는 중이에요...</div></div>
     <div class="tx-charts" id="txChartWrap" style="display:none"></div>
+    </div>
     <div class="sh-foot">
       <span id="txCount">0건 표시</span>
       <a href="https://pf.kakao.com/_JMMEX/chat" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">이 시세 카톡 문의</a>
