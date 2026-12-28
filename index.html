@@ -513,38 +513,38 @@ button.vcell{text-align:center}
       </section>
 
       <section class="face back" aria-label="명함 뒷면">
-        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 28일 기준</small></div>
+        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 29일 기준</small></div>
 
         <div class="sec">최근 신고가 · 주요 실거래</div>
         <!-- TOP3_DEALS_START -->
+        <div class="deal">
+          <div class="r1"><span class="nm">라일락대우,유림</span><span class="pr">8억 2,500만</span></div>
+          <div class="r2"><span>84.9196㎡ (약 34평) · 16층 · 12.25</span><span class="tag">최근 실거래</span></div>
+        </div>
         <div class="deal">
           <div class="r1"><span class="nm">라일락동양덱스빌</span><span class="pr">8억 4,000만</span></div>
           <div class="r2"><span>84.9874㎡ (약 34평) · 15층 · 12.15</span><span class="tag">최근 실거래</span></div>
         </div>
         <div class="deal">
-          <div class="r1"><span class="nm">라일락신성미소지움</span><span class="pr">7억 4,000만</span></div>
-          <div class="r2"><span>59.962㎡ (약 25평) · 20층 · 12.12</span><span class="tag">최근 실거래</span></div>
-        </div>
-        <div class="deal">
-          <div class="r1"><span class="nm">라일락서해그랑블</span><span class="pr">11억 500만</span></div>
-          <div class="r2"><span>112.155㎡ (약 43평) · 7층 · 12.07</span><span class="up">▲ 신고가</span></div>
+          <div class="r1"><span class="nm">라일락서해그랑블</span><span class="pr">11억</span></div>
+          <div class="r2"><span>127.738㎡ (약 50평) · 2층 · 12.13</span><span class="tag">최근 실거래</span></div>
         </div>
         <!-- TOP3_DEALS_END -->
-        <button class="tx-more" type="button" data-open-tx="all">실거래가 348건 · 신고가 19건 전체 보기 ›</button>
+        <button class="tx-more" type="button" data-open-tx="all">실거래가 355건 · 신고가 19건 전체 보기 ›</button>
 
         <div class="sec">오늘의 상동 · 부천 뉴스</div>
         <!-- NEWS_START -->
         <button class="nw" type="button" data-open-news="0">
-          <b>경기도의 부천의 40평대 아파트 사는 아워홈 김태원 대표</b>
-          <small>남다른디테일 · 12.27<span>요약 보기 ›</span></small>
+          <b>부천시·부천아파트연합회, ‘복지사각지대 발굴’ 협력키로</b>
+          <small>아파트관리신문 · 12.29<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="1">
-          <b>부천 중동신도시 재건축 속도…6개 구역 2만여 가구 정비 추진</b>
-          <small>아시아투데이 · 12.27<span>요약 보기 ›</span></small>
+          <b>부천 한라마을, 임대·분양 혼합단지 통합재건축 본격화…LH 예비시행자 지정 추진</b>
+          <small>디벨로퍼뉴스 · 12.28<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="2">
-          <b>부천 중동신도시 5개 구역 재건축 ‘청신호’</b>
-          <small>중부일보 · 12.27<span>요약 보기 ›</span></small>
+          <b>부천 송내동 성우아파트 소규모재건축, 일반분양 66세대로 확대…조합원분양은 61세대로 감소</b>
+          <small>데일리하우징 · 12.28<span>요약 보기 ›</span></small>
         </button>
         <!-- NEWS_END -->
 
@@ -591,9 +591,9 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 195 · 전세 103 · 월세 50 · 신고가 19건 (12/28)</small>
+        <small>매매 198 · 전세 105 · 월세 52 · 신고가 19건 (12/29)</small>
       </span>
-      <span class="stat">348건</span>
+      <span class="stat">355건</span>
       <span class="go">›</span>
     </button>
     <div class="lk">
@@ -658,7 +658,7 @@ button.vcell{text-align:center}
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     TEL 032-323-8200 · FAX 032-327-2244<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(12/28)
+    실거래가: 국토교통부 공개 자료(12/29)
   </footer>
 </div>
 
@@ -1111,7 +1111,7 @@ const openTx=async(mode='core')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2026-12-28');
+      const r=await fetch('real_tx.json?v=2026-12-29');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
