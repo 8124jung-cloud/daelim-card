@@ -513,7 +513,7 @@ button.vcell{text-align:center}
       </section>
 
       <section class="face back" aria-label="명함 뒷면">
-        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 29일 기준</small></div>
+        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 30일 기준</small></div>
 
         <div class="sec">최근 신고가 · 주요 실거래</div>
         <!-- TOP3_DEALS_START -->
@@ -530,7 +530,7 @@ button.vcell{text-align:center}
           <div class="r2"><span>127.738㎡ (약 50평) · 2층 · 12.13</span><span class="tag">최근 실거래</span></div>
         </div>
         <!-- TOP3_DEALS_END -->
-        <button class="tx-more" type="button" data-open-tx="all">실거래가 355건 · 신고가 19건 전체 보기 ›</button>
+        <button class="tx-more" type="button" data-open-tx="all">실거래가 358건 · 신고가 19건 전체 보기 ›</button>
 
         <div class="sec">오늘의 상동 · 부천 뉴스</div>
         <!-- NEWS_START -->
@@ -591,9 +591,9 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 198 · 전세 105 · 월세 52 · 신고가 19건 (12/29)</small>
+        <small>매매 198 · 전세 107 · 월세 53 · 신고가 19건 (12/30)</small>
       </span>
-      <span class="stat">355건</span>
+      <span class="stat">358건</span>
       <span class="go">›</span>
     </button>
     <div class="lk">
@@ -658,7 +658,7 @@ button.vcell{text-align:center}
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     TEL 032-323-8200 · FAX 032-327-2244<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(12/29)
+    실거래가: 국토교통부 공개 자료(12/30)
   </footer>
 </div>
 
@@ -1111,7 +1111,7 @@ const openTx=async(mode='core')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2026-12-29');
+      const r=await fetch('real_tx.json?v=2026-12-30');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
