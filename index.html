@@ -486,8 +486,8 @@ button.vcell{text-align:center}
 <div class="wrap">
 
   <button class="tick" id="tick" type="button" aria-label="오늘의 상동 시세, 누르면 명함 뒷면이 열려요">
-    <div class="top"><span class="live"><i></i>LIVE</span><span>12월 31일 기준 · 상동 3개 마을</span></div>
-    <div class="big"><span class="arr">▲</span><b>361건</b><span>최근 실거래 · 신고가 19건</span></div>
+    <div class="top"><span class="live"><i></i>LIVE</span><span>1월 1일 기준 · 상동 3개 마을</span></div>
+    <div class="big"><span class="arr">▲</span><b>297건</b><span>최근 실거래 · 신고가 19건</span></div>
     <div class="roll" id="roll"><div><em>신고가</em> 라일락신성미소지움 59㎡ 7억 6,000만</div></div>
   </button>
 
@@ -513,7 +513,7 @@ button.vcell{text-align:center}
       </section>
 
       <section class="face back" aria-label="명함 뒷면">
-        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>12월 31일 기준</small></div>
+        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>1월 1일 기준</small></div>
 
         <div class="sec">최근 신고가 · 주요 실거래</div>
         <!-- TOP3_DEALS_START -->
@@ -530,21 +530,21 @@ button.vcell{text-align:center}
           <div class="r2"><span>84.9874㎡ (약 34평) · 15층 · 12.15</span><span class="tag">최근 실거래</span></div>
         </div>
         <!-- TOP3_DEALS_END -->
-        <button class="tx-more" type="button" data-open-tx="all">실거래가 361건 · 신고가 19건 전체 보기 ›</button>
+        <button class="tx-more" type="button" data-open-tx="all">실거래가 297건 · 신고가 19건 전체 보기 ›</button>
 
         <div class="sec">오늘의 상동 · 부천 뉴스</div>
         <!-- NEWS_START -->
         <button class="nw" type="button" data-open-news="0">
-          <b>부천, 수도권 서부 철도교통 중심지 도약 … GTX-D·E·F 국가철도망 확정</b>
-          <small>부천포커스 · 12.30<span>요약 보기 ›</span></small>
+          <b>서영석 국회의원(경기 부천시갑), GTX-D·E·F 제5차 국가철도망 구축계획 반영 환영</b>
+          <small>의정일보 · 1.01<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="1">
-          <b>‘두산위브더제니스 부천’, 소사역 인근 입지·GTX 계획 기대 속 관심</b>
-          <small>매일경제 · 12.30<span>요약 보기 ›</span></small>
+          <b>조용익 부천시장 &quot;GTX·첨단산업으로 도시 대전환…시민 일상 챙길 것&quot;</b>
+          <small>파이낸셜뉴스 · 12.31<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="2">
-          <b>부천시·부천아파트연합회, ‘복지사각지대 발굴’ 협력키로</b>
-          <small>아파트관리신문 · 12.29<span>요약 보기 ›</span></small>
+          <b>조용익 부천시장 “2027년 GTX 철도망·AI 산업 육성…부천 대전환 추진”</b>
+          <small>녹색경제신문 · 12.31<span>요약 보기 ›</span></small>
         </button>
         <!-- NEWS_END -->
 
@@ -591,9 +591,9 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 199 · 전세 108 · 월세 54 · 신고가 19건 (12/31)</small>
+        <small>매매 155 · 전세 96 · 월세 46 · 신고가 19건 (1/1)</small>
       </span>
-      <span class="stat">361건</span>
+      <span class="stat">297건</span>
       <span class="go">›</span>
     </button>
     <div class="lk">
@@ -668,7 +668,7 @@ button.vcell{text-align:center}
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     TEL 032-323-8200 · FAX 032-327-2244<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(12/31)
+    실거래가: 국토교통부 공개 자료(1/1)
   </footer>
 </div>
 
@@ -1121,7 +1121,7 @@ const openTx=async(mode='core')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2026-12-31');
+      const r=await fetch('real_tx.json?v=2027-01-01');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
