@@ -486,7 +486,7 @@ button.vcell{text-align:center}
 <div class="wrap">
 
   <button class="tick" id="tick" type="button" aria-label="오늘의 상동 시세, 누르면 명함 뒷면이 열려요">
-    <div class="top"><span class="live"><i></i>LIVE</span><span>1월 1일 기준 · 상동 3개 마을</span></div>
+    <div class="top"><span class="live"><i></i>LIVE</span><span>1월 2일 기준 · 상동 3개 마을</span></div>
     <div class="big"><span class="arr">▲</span><b>297건</b><span>최근 실거래 · 신고가 19건</span></div>
     <div class="roll" id="roll"><div><em>신고가</em> 라일락신성미소지움 59㎡ 7억 6,000만</div></div>
   </button>
@@ -513,7 +513,7 @@ button.vcell{text-align:center}
       </section>
 
       <section class="face back" aria-label="명함 뒷면">
-        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>1월 1일 기준</small></div>
+        <div class="bh"><h2 class="serif">오늘의 상동</h2><small>1월 2일 기준</small></div>
 
         <div class="sec">최근 신고가 · 주요 실거래</div>
         <!-- TOP3_DEALS_START -->
@@ -540,7 +540,7 @@ button.vcell{text-align:center}
         </button>
         <button class="nw" type="button" data-open-news="1">
           <b>조용익 부천시장 &quot;GTX·첨단산업으로 도시 대전환…시민 일상 챙길 것&quot;</b>
-          <small>파이낸셜뉴스 · 12.31<span>요약 보기 ›</span></small>
+          <small>뉴스1 · 12.31<span>요약 보기 ›</span></small>
         </button>
         <button class="nw" type="button" data-open-news="2">
           <b>조용익 부천시장 “2027년 GTX 철도망·AI 산업 육성…부천 대전환 추진”</b>
@@ -591,7 +591,7 @@ button.vcell{text-align:center}
       </span>
       <span class="txt">
         <b>상동 실거래가 · 신고가 전체</b>
-        <small>매매 155 · 전세 96 · 월세 46 · 신고가 19건 (1/1)</small>
+        <small>매매 155 · 전세 96 · 월세 46 · 신고가 19건 (1/2)</small>
       </span>
       <span class="stat">297건</span>
       <span class="go">›</span>
@@ -668,7 +668,7 @@ button.vcell{text-align:center}
     대림공인중개사사무소 · 대표 이희정 · 등록번호 41192-2026-00021<br>
     TEL 032-323-8200 · FAX 032-327-2244<br>
     경기 부천시 원미구 도약로 80 진달래마을 상가동 1층 101호<br>
-    실거래가: 국토교통부 공개 자료(1/1)
+    실거래가: 국토교통부 공개 자료(1/2)
   </footer>
 </div>
 
@@ -1121,7 +1121,7 @@ const openTx=async(mode='core')=>{
   txModal.classList.add('on');document.body.style.overflow='hidden';
   if(!txData){
     try{
-      const r=await fetch('real_tx.json?v=2027-01-01');
+      const r=await fetch('real_tx.json?v=2027-01-02');
       if(!r.ok)throw new Error('HTTP '+r.status);
       txData=await r.json();
       txSub.textContent=`국토교통부(${txData.as_of}) · 14개 단지 ${txData.total}건 · 상동 전체 ${txData.all_total}건 · 해제 ${txData.cancel_count}건`;
